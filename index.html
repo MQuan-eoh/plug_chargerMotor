@@ -68,7 +68,12 @@
             class="position-absolute top-0 end-0"
             style="z-index: 10; transform: translateY(-50%)"
           >
-            <span class="badge bg-warning text-dark" id="cardCount">0</span>
+            <span
+              class="badge bg-warning text-dark"
+              id="cardCount"
+              style="display: none"
+              >0</span
+            >
           </div>
           <div
             class="progress position-relative"
@@ -375,13 +380,12 @@
         function updateCardCount() {
           // Show waiting cards count (total - 1 for current active item)
           const waitingCards = Math.max(0, queue.length - 1);
-          $("#cardCount").text(waitingCards);
 
-          // Hide badge when count is 0
-          if (waitingCards === 0) {
-            $("#cardCount").hide();
+          // Only show badge when there are waiting cards (> 0)
+          if (waitingCards > 0) {
+            $("#cardCount").text(waitingCards).show();
           } else {
-            $("#cardCount").show();
+            $("#cardCount").hide();
           }
         }
 
