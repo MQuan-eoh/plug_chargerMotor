@@ -48,12 +48,17 @@
         padding: 0.5rem 0.8rem !important;
         min-width: 2.5rem;
         min-height: 2.5rem;
-        display: flex !important;
+        display: none !important; /* Hidden by default */
         align-items: center;
         justify-content: center;
         border-radius: 50% !important;
         font-weight: bold !important;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Only show badge when it has content and is explicitly shown */
+      #cardCount.show {
+        display: flex !important;
       }
     </style>
   </head>
@@ -68,11 +73,7 @@
             class="position-absolute top-0 end-0"
             style="z-index: 10; transform: translateY(-50%)"
           >
-            <span
-              class="badge bg-warning text-dark"
-              id="cardCount"
-              style="display: none"
-            ></span>
+            <span class="badge bg-warning text-dark" id="cardCount"></span>
           </div>
           <div
             class="progress position-relative"
@@ -382,9 +383,9 @@
 
           // Only show badge when there are waiting cards (> 0)
           if (waitingCards > 0) {
-            $("#cardCount").text(waitingCards).show();
+            $("#cardCount").text(waitingCards).addClass("show");
           } else {
-            $("#cardCount").hide();
+            $("#cardCount").removeClass("show").hide();
           }
         }
 
